@@ -7,5 +7,4 @@ class VcfUploadPage(BasePage):
         self.open_route("upload-vcf")
 
     def click_load_synthetic_sample(self):
-        btn = self.find_clickable(By.XPATH, "//button[contains(., 'Load Synthetic Sample VCF')]")
-        btn.click()
+        self.safe_click(By.XPATH, "//button[contains(., 'Load Synthetic Sample VCF')]")

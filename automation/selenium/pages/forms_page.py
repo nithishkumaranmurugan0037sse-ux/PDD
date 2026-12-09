@@ -7,8 +7,7 @@ class FormsPage(BasePage):
         self.open_route("lifestyle")
 
     def save_lifestyle(self):
-        btn = self.find_clickable(By.CSS_SELECTOR, "button[type='submit']")
-        btn.click()
+        self.safe_click(By.CSS_SELECTOR, "button[type='submit']")
 
     def load_family_history(self):
         self.open_route("family-history")

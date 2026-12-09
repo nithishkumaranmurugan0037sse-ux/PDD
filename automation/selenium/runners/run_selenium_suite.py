@@ -144,8 +144,14 @@ def run_live_pom_verifications() -> dict:
         if authenticated:
             # Reload persistence
             driver.refresh()
-            time.sleep(0.8)
-            outcomes["session_reload_ok"] = dashboard.is_loaded()
+            reload_ok = False
+            for _ in range(20):
+                if dashboard.is_loaded():
+                    reload_ok = True
+                    break
+                time.sleep(0.5)
+            outcomes["session_reload_ok"] = reload_ok
+            dashboard.capture_screenshot("03_dashboard_authenticated.png")
 
             # Profile form
             forms.load_profile()
@@ -179,7 +185,7 @@ def run_live_pom_verifications() -> dict:
             # Trigger risk calculation
             eval_btns = driver.find_elements(By.XPATH, "//button[contains(., 'Evaluate Disease Risks Now')]")
             if eval_btns:
-                eval_btns[0].click()
+                vcf_page.safe_click(By.XPATH, "//button[contains(., 'Evaluate Disease Risks Now')]")
                 for _ in range(24):
                     if "Genetic Disease Risk Predictions" in vcf_page.get_body_text():
                         break
@@ -196,7 +202,7 @@ def run_live_pom_verifications() -> dict:
             # Logout
             signout_btns = driver.find_elements(By.XPATH, "//button[contains(., 'Sign out')]")
             if signout_btns:
-                signout_btns[0].click()
+                privacy.safe_click(By.XPATH, "//button[contains(., 'Sign out')]")
                 time.sleep(0.5)
             outcomes["logout_ok"] = "/dashboard" not in driver.current_url
         else:

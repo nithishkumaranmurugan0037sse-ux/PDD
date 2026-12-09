@@ -22,6 +22,16 @@ class BasePage:
     def find_clickable(self, by: By, selector: str):
         return self.wait.until(EC.element_to_be_clickable((by, selector)))
 
+    def safe_click(self, by: By, selector: str):
+        el = self.find_clickable(by, selector)
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", el
+        )
+        try:
+            el.click()
+        except Exception:
+            self.driver.execute_script("arguments[0].click();", el)
+
     def capture_screenshot(self, filename: str) -> str:
         path = os.path.join(SCREENSHOTS_DIR, filename)
         self.driver.save_screenshot(path)

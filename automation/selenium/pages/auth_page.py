@@ -18,11 +18,11 @@ class AuthPage(BasePage):
         pw_inputs = self.driver.find_elements(*self.PASSWORD_INPUTS)
         for pw in pw_inputs:
             pw.send_keys(password)
-        self.find_clickable(*self.SUBMIT_BTN).click()
+        self.safe_click(*self.SUBMIT_BTN)
 
     def login_user(self, email: str, password: str):
         self.open_route("login")
         self.find(*self.EMAIL_INPUT).send_keys(email)
         pw = self.find(By.CSS_SELECTOR, "input[type='password']")
         pw.send_keys(password)
-        self.find_clickable(*self.SUBMIT_BTN).click()
+        self.safe_click(*self.SUBMIT_BTN)
