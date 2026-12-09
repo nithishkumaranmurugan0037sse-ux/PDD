@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { api } from '../services/api';
+import { api, supabase } from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -12,21 +12,43 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function loadUser() {
-      if (token) {
+    let active = true;
+    async function initSession() {
+      const savedToken = localStorage.getItem('generisk_token');
+      if (savedToken || supabase) {
         try {
+          if (supabase) {
+            const { data } = await supabase.auth.getSession();
+            if (!data?.session) {
+              if (active && savedToken) logout();
+              if (active) setLoading(false);
+              return;
+            }
+          }
           const profile = await api.getMe();
-          setUser(profile);
-          localStorage.setItem('generisk_user', JSON.stringify(profile));
+          if (active) {
+            setUser(profile);
+            localStorage.setItem('generisk_user', JSON.stringify(profile));
+            if (!savedToken && supabase) {
+              const { data } = await supabase.auth.getSession();
+              if (data?.session?.access_token) {
+                setToken(data.session.access_token);
+                localStorage.setItem('generisk_token', data.session.access_token);
+              }
+            }
+          }
         } catch (err) {
           console.warn('Session expired or invalid:', err);
-          logout();
+          if (active && savedToken) logout();
         }
       }
-      setLoading(false);
+      if (active) setLoading(false);
     }
-    loadUser();
-  }, [token]);
+    initSession();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const login = async (email, password) => {
     const res = await api.login({ email, password });

@@ -85,6 +85,10 @@ function getSandboxUserId() {
 // 3. SUPABASE DIRECT HELPERS (strictly scoped by auth.uid() & RLS)
 // ============================================================================
 async function getSupabaseUser() {
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (sessionData?.session?.user) {
+    return sessionData.session.user;
+  }
   const { data, error } = await supabase.auth.getUser();
   if (error || !data?.user) throw new Error('Authentication required');
   return data.user;

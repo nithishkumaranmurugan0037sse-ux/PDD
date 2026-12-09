@@ -142,6 +142,11 @@ def run_live_pom_verifications() -> dict:
         dashboard.capture_screenshot("03_dashboard_authenticated.png")
 
         if authenticated:
+            for _ in range(20):
+                if dashboard.is_loaded():
+                    break
+                time.sleep(0.5)
+
             # Reload persistence
             driver.refresh()
             reload_ok = False
@@ -155,19 +160,31 @@ def run_live_pom_verifications() -> dict:
 
             # Profile form
             forms.load_profile()
-            time.sleep(0.4)
+            for _ in range(10):
+                if "User Profile & Demographics" in forms.get_body_text():
+                    break
+                time.sleep(0.4)
             outcomes["profile_form_ok"] = "User Profile & Demographics" in forms.get_body_text()
 
             # Lifestyle form
             forms.load_lifestyle()
-            time.sleep(0.4)
+            for _ in range(15):
+                if "Body Mass Index" in forms.get_body_text():
+                    break
+                time.sleep(0.4)
             forms.save_lifestyle()
-            time.sleep(0.6)
+            for _ in range(15):
+                if "saved" in forms.get_body_text().lower() or "Lifestyle" in forms.get_body_text():
+                    break
+                time.sleep(0.4)
             outcomes["lifestyle_crud_ok"] = "Lifestyle" in forms.get_body_text()
 
             # Family History
             forms.load_family_history()
-            time.sleep(0.4)
+            for _ in range(15):
+                if "Family Medical Pedigree" in forms.get_body_text():
+                    break
+                time.sleep(0.4)
             outcomes["family_crud_ok"] = "Family Medical Pedigree" in forms.get_body_text()
 
             # VCF Upload -> Synthetic Sample -> QC -> Evaluate Risks

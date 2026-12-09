@@ -33,6 +33,10 @@ jobs:
 
       - name: Stage 6 & 7 - Wait for GitHub Pages Deployment & Verify HTTP 200
         run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "Waiting 55s for Deploy Master QA & Security Portal to publish updated build..."
+            sleep 55
+          fi
           echo "Waiting for live deployment at $BASE_URL"
           for i in $(seq 1 30); do
             STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$BASE_URL" || true)
