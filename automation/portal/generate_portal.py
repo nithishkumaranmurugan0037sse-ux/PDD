@@ -74,6 +74,7 @@ def main():
       <div style="font-size:13px;opacity:.9;">4 Automated QA Categories: Selenium QA • Appium QA • Passive Security QA • k6 Load QA | Updated: {now}</div>
     </div>
     <a class="btn btn-white" href="../">Open Live GeneRisk Web & Mobile Portal &rarr;</a>
+    <a class="btn btn-teal" href="Test%20Results/Excel/GeneRisk_Master_QA_Report.xlsx">Download All-in-One Master QA Excel (.xlsx) &darr;</a>
   </div>
 
   <div class="grid">

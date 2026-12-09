@@ -166,9 +166,12 @@ def run_live_pom_verifications() -> dict:
 
             # VCF Upload -> Synthetic Sample -> QC -> Evaluate Risks
             vcf_page.load()
-            time.sleep(0.4)
+            time.sleep(0.5)
             vcf_page.click_load_synthetic_sample()
-            time.sleep(1.5)
+            for _ in range(24):
+                if "Genetic Analysis & Quality Control" in vcf_page.get_body_text():
+                    break
+                time.sleep(0.5)
             qc_body = vcf_page.get_body_text()
             outcomes["vcf_upload_ok"] = "Genetic Analysis & Quality Control" in qc_body
             vcf_page.capture_screenshot("04_vcf_qc_analysis.png")
@@ -177,7 +180,10 @@ def run_live_pom_verifications() -> dict:
             eval_btns = driver.find_elements(By.XPATH, "//button[contains(., 'Evaluate Disease Risks Now')]")
             if eval_btns:
                 eval_btns[0].click()
-                time.sleep(1.8)
+                for _ in range(24):
+                    if "Genetic Disease Risk Predictions" in vcf_page.get_body_text():
+                        break
+                    time.sleep(0.5)
             res_body = vcf_page.get_body_text()
             outcomes["risk_results_ok"] = "Genetic Disease Risk Predictions" in res_body and "Relative Risk:" in res_body
             vcf_page.capture_screenshot("05_risk_results.png")
