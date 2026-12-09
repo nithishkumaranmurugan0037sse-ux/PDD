@@ -1,5 +1,5 @@
-2026-12-09 16:25:15,182 [INFO] selenium_qa: Verifying live GitHub Pages deployment at https://nithishkumaranmurugan0037sse-ux.github.io/PDD/
-2026-12-09 16:25:15,429 [INFO] selenium_qa: Deployment verified: HTTP 200 OK (1561 bytes)
-2026-12-09 16:25:50,203 [ERROR] selenium_qa: Authenticated session not established during Selenium QA: Disable 'Confirm email' in Supabase Auth -> Providers -> Email OR set TEST_USER_EMAIL and TEST_USER_PASSWORD secrets.
-2026-12-09 16:25:51,468 [INFO] selenium_qa: Selenium QA Complete: Total=470 Passed=180 Failed=290 PassRate=38.30%
-2026-12-09 16:25:51,468 [ERROR] selenium_qa: Pass percentage 38.30% is below 95% threshold!
+2026-12-09 16:36:52,378 [INFO] selenium_qa: Verifying live GitHub Pages deployment at https://nithishkumaranmurugan0037sse-ux.github.io/PDD/
+2026-12-09 16:36:52,423 [INFO] selenium_qa: Deployment verified: HTTP 200 OK (1561 bytes)
+2026-12-09 16:37:17,064 [ERROR] selenium_qa: Authenticated session not established during Selenium QA: Disable 'Confirm email' in Supabase Auth -> Providers -> Email OR set TEST_USER_EMAIL and TEST_USER_PASSWORD secrets.
+2026-12-09 16:37:18,661 [INFO] selenium_qa: Selenium QA Complete: Total=470 Passed=180 Failed=290 PassRate=38.30%
+2026-12-09 16:37:18,661 [ERROR] selenium_qa: Pass percentage 38.30% is below 95% threshold!
