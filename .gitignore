@@ -1,0 +1,95 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+/lib64/
+!mobile/lib/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment and secrets (NEVER commit real keys)
+.env
+.env.*
+!.env.example
+example.env
+draft.txt
+*.pem
+*.key
+*.cert
+secrets.json
+
+# Local SQLite database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE and Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.nox/
+.tox/
+
+# Temporary and upload storage
+uploads/
+backend/app/uploads/
+temp/
+*.vcf
+*.vcf.gz
+!backend/app/genetics/data/*.vcf
+!backend/app/genetics/data/*.vcf.gz
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+mobile/build/
+mobile/.dart_tool/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/Flutter.framework
+mobile/ios/Flutter/Flutter.podspec
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Production builds
+web/dist/
+web/dist-ssr/
+gh-pages-dist/
+*.tsbuildinfo

@@ -1,0 +1,39 @@
+name: Deploy Mobile Automation Reports to GitHub Pages
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-mobile-reports:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate Latest Mobile Reports & History Archive
+        run: |
+          pip install openpyxl requests
+          python automation/appium/runners/run_appium_suite.py
+
+      - name: Publish Mobile Reports to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./reports
+          destination_dir: reports
+          keep_files: true
+
+      - name: Publish Summary
+        run: |
+          echo "## Mobile Automation Reports Published" >> $GITHUB_STEP_SUMMARY
+          echo "- **Latest Mobile Report URL**: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/reports/latest/execution-report.html" >> $GITHUB_STEP_SUMMARY

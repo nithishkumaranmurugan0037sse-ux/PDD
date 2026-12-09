@@ -1,0 +1,83 @@
+name: Selenium QA
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
+jobs:
+  selenium-live-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stage 1 - Repository Checkout
+        uses: actions/checkout@v4
+
+      - name: Stage 2 - Setup Python & Chrome
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Headless Chrome
+        uses: browser-actions/setup-chrome@latest
+
+      - name: Install Selenium & Reporting Dependencies
+        run: pip install -r automation/selenium/requirements.txt
+
+      - name: Stage 6 & 7 - Wait for GitHub Pages Deployment & Verify HTTP 200
+        run: |
+          echo "Waiting for live deployment at $BASE_URL"
+          for i in $(seq 1 30); do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$BASE_URL" || true)
+            echo "Attempt $i -> HTTP $STATUS"
+            if [ "$STATUS" = "200" ]; then
+              echo "Live GitHub Pages deployment verified (HTTP 200)"
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "ERROR: Live GitHub Pages deployment did not return HTTP 200 at $BASE_URL"
+          exit 1
+
+      - name: Stage 8, 9 & 10 - Execute 470 Live Selenium E2E Tests & Generate Excel/HTML Reports
+        run: python automation/selenium/runners/run_selenium_suite.py
+
+      - name: Stage 11 - Upload All Selenium Artifacts (30 Days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-qa-reports-${{ github.run_number }}
+          retention-days: 30
+          path: |
+            Test Results/Excel/
+            Test Results/HTML/
+            Test Results/Screenshots/
+            Test Results/Logs/
+            Test Results/JSON/
+            Test Results/Summary/
+
+      - name: Publish Selenium Reports to Master QA Portal (gh-pages)
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./Test Results
+          destination_dir: qa-portal/Test Results
+          keep_files: true
+
+      - name: Stage 12 - Publish GitHub Actions Summary
+        if: always()
+        run: |
+          if [ -f "Test Results/Summary/summary.md" ]; then
+            cat "Test Results/Summary/summary.md" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "# Live GitHub Pages E2E Execution Summary" >> $GITHUB_STEP_SUMMARY
+            echo "Status: FAILED before summary generation" >> $GITHUB_STEP_SUMMARY
+          fi

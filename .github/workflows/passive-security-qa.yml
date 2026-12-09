@@ -1,0 +1,91 @@
+name: Passive Security QA
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  security-events: write
+
+jobs:
+  security-qa-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Backend Dependencies & Security Scanners
+        run: |
+          pip install -r backend/requirements.txt
+          pip install semgrep pip-audit
+
+      - name: Run Backend Unit & API Security Tests (pytest)
+        working-directory: backend
+        run: python -m pytest tests -v
+
+      - name: Run Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@v2
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run Trivy Vulnerability & Misconfiguration Scan
+        uses: aquasecurity/trivy-action@0.24.0
+        continue-on-error: true
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          severity: "CRITICAL,HIGH"
+
+      - name: Run Semgrep SAST Analysis
+        continue-on-error: true
+        run: semgrep --config auto backend/app web/src --json -o "Vulnerability Test Results/semgrep-results.json" || true
+
+      - name: Run Backend Discovery, DAST & 420 Security Test Cases
+        run: python automation/security/run_security_audit.py
+
+      - name: Upload Security Audit Artifacts (30 Days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-audit-reports-${{ github.run_number }}
+          retention-days: 30
+          path: |
+            Vulnerability Test Results/
+            Test Results/Security/
+
+      - name: Publish Security Reports to Master QA Portal (gh-pages)
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./Vulnerability Test Results
+          destination_dir: qa-portal/Vulnerability Test Results
+          keep_files: true
+
+      - name: Publish Security HTML Report to Master QA Portal (gh-pages)
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./Test Results/Security
+          destination_dir: qa-portal/Test Results/Security
+          keep_files: true
+
+      - name: Publish GitHub Actions Security Summary
+        if: always()
+        run: |
+          cat "Vulnerability Test Results/executive-summary.md" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          cat "Vulnerability Test Results/backend-inventory.md" >> $GITHUB_STEP_SUMMARY

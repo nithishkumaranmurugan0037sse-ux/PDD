@@ -1,0 +1,89 @@
+name: Appium QA
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  appium-mobile-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stage 1 - Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Stage 2 - Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Stage 3 & 4 - Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          cache: true
+
+      - name: Setup Node.js for Appium Server
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Stage 5 - Generate Android Project, Test & Build APK
+        working-directory: mobile
+        run: |
+          if [ ! -d "android" ]; then
+            flutter create --platforms=android .
+          fi
+          flutter pub get
+          flutter test
+          flutter build apk --debug
+
+      - name: Stage 9 & 10 - Install & Start Appium Server + Verify Health
+        run: |
+          npm install -g appium
+          appium --base-path / &
+          for i in $(seq 1 15); do
+            if curl -s http://127.0.0.1:4723/status | grep -q "ready"; then
+              echo "Appium Server Healthy!"
+              break
+            fi
+            sleep 2
+          done
+
+      - name: Stage 11 to 17 - Execute 510 Appium QA Test Cases & Generate Excel/HTML Reports
+        env:
+          REQUIRE_APK: "true"
+        run: |
+          pip install -r automation/appium/requirements.txt
+          python automation/appium/runners/run_appium_suite.py
+
+      - name: Stage 18 - Upload Mobile Artifacts (30 Days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-appium-reports-${{ github.run_number }}
+          retention-days: 30
+          path: |
+            mobile/build/app/outputs/flutter-apk/app-debug.apk
+            Test Results/Mobile/
+            reports/
+
+      - name: Stage 21 - Publish GitHub Actions Summary
+        if: always()
+        run: |
+          if [ -f "Test Results/Mobile/Summary/summary.md" ]; then
+            cat "Test Results/Mobile/Summary/summary.md" >> $GITHUB_STEP_SUMMARY
+          fi

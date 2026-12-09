@@ -1,0 +1,59 @@
+name: Deploy Master QA & Security Portal to GitHub Pages
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stage 1 - Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Web Dependencies & Build for GitHub Pages
+        working-directory: web
+        env:
+          VITE_BASE_PATH: /PDD/
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Portal Generator Dependencies & Build Master QA Portal
+        run: |
+          pip install openpyxl
+          python automation/portal/generate_portal.py
+
+      - name: Deploy Web App & Master QA Portal to GitHub Pages (gh-pages)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./gh-pages-dist
+          keep_files: true
+
+      - name: Publish Summary
+        run: |
+          echo "## Master QA & Security Portal Deployed" >> $GITHUB_STEP_SUMMARY
+          echo "- **Live Web & Mobile Portal**: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> $GITHUB_STEP_SUMMARY
+          echo "- **Master QA & Security Portal**: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/qa-portal/" >> $GITHUB_STEP_SUMMARY
