@@ -1,0 +1,12 @@
+{
+  "executed_at": "2026-12-09 15:12:22 UTC",
+  "source": "k6",
+  "total_requests": 0,
+  "rps": 0.0,
+  "avg_ms": 0.0,
+  "min_ms": 0.0,
+  "max_ms": 0.0,
+  "p95_ms": 0.0,
+  "p99_ms": 0.0,
+  "error_rate_pct": 0.0
+}
