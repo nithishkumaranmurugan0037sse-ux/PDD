@@ -1,53 +1,48 @@
-2026-12-09 16:54:30,113 [INFO] selenium_qa: Verifying live GitHub Pages deployment at https://nithishkumaranmurugan0037sse-ux.github.io/PDD/
-2026-12-09 16:54:30,164 [INFO] selenium_qa: Deployment verified: HTTP 200 OK (1561 bytes)
-2026-12-09 16:54:56,463 [ERROR] selenium_qa: Selenium POM run attempt 1 failed: Message: element click intercepted: Element <button class="inline-flex items-center gap-2 px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors shrink-0 disabled:opacity-50">...</button> is not clickable at point (995, 25). Other element would receive the click: <a class="px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="#/help" data-discover="true">...</a>
-  (Session info: chrome=158.0.8127.88); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+2026-12-09 17:06:22,468 [INFO] selenium_qa: Verifying live GitHub Pages deployment at https://nithishkumaranmurugan0037sse-ux.github.io/PDD/
+2026-12-09 17:06:22,615 [INFO] selenium_qa: Deployment verified: HTTP 200 OK (1561 bytes)
+2026-12-09 17:07:08,511 [ERROR] selenium_qa: Selenium POM run attempt 1 failed: Message: 
 Stacktrace:
-#0 0x55a472f0c08a <unknown>
-#1 0x55a4726ff935 <unknown>
-#2 0x55a472745ef1 <unknown>
-#3 0x55a4727448be <unknown>
-#4 0x55a472742c36 <unknown>
-#5 0x55a47274254d <unknown>
-#6 0x55a472738b03 <unknown>
-#7 0x55a4727385e3 <unknown>
-#8 0x55a472738589 <unknown>
-#9 0x55a47277dae3 <unknown>
-#10 0x55a47277d3f1 <unknown>
-#11 0x55a472737c27 <unknown>
-#12 0x55a472736f3e <unknown>
-#13 0x55a472737a11 <unknown>
-#14 0x55a472ecda3c <unknown>
-#15 0x55a472ecc27b <unknown>
-#16 0x55a472eb6f25 <unknown>
-#17 0x55a472ecceaa <unknown>
-#18 0x55a472e9f3e9 <unknown>
-#19 0x55a472ef5758 <unknown>
-#20 0x55a472ef58f5 <unknown>
-#21 0x55a472f0a922 <unknown>
-#22 0x741108cabdeb <unknown>
-#23 0x741108d3f4dc <unknown>
+#0 0x5c709303608a <unknown>
+#1 0x5c7092829935 <unknown>
+#2 0x5c709286add1 <unknown>
+#3 0x5c709286afc1 <unknown>
+#4 0x5c70928a9464 <unknown>
+#5 0x5c70928a7ae3 <unknown>
+#6 0x5c70928a73f1 <unknown>
+#7 0x5c7092861c27 <unknown>
+#8 0x5c7092860f3e <unknown>
+#9 0x5c7092861a11 <unknown>
+#10 0x5c7092ff7a3c <unknown>
+#11 0x5c7092ff627b <unknown>
+#12 0x5c7092fe0f25 <unknown>
+#13 0x5c7092ff6eaa <unknown>
+#14 0x5c7092fc93e9 <unknown>
+#15 0x5c709301f758 <unknown>
+#16 0x5c709301f8f5 <unknown>
+#17 0x5c7093034922 <unknown>
+#18 0x7e97712abdeb <unknown>
+#19 0x7e977133f4dc <unknown>
 
-2026-12-09 16:55:25,246 [ERROR] selenium_qa: Selenium POM run attempt 2 failed: Message: 
+2026-12-09 17:07:46,735 [ERROR] selenium_qa: Selenium POM run attempt 2 failed: Message: 
 Stacktrace:
-#0 0x584d11fdf08a <unknown>
-#1 0x584d117d2935 <unknown>
-#2 0x584d11813dd1 <unknown>
-#3 0x584d11813fc1 <unknown>
-#4 0x584d11852464 <unknown>
-#5 0x584d11850ae3 <unknown>
-#6 0x584d118503f1 <unknown>
-#7 0x584d1180ac27 <unknown>
-#8 0x584d11809f3e <unknown>
-#9 0x584d1180aa11 <unknown>
-#10 0x584d11fa0a3c <unknown>
-#11 0x584d11f9f27b <unknown>
-#12 0x584d11f89f25 <unknown>
-#13 0x584d11f9feaa <unknown>
-#14 0x584d11f723e9 <unknown>
-#15 0x584d11fc8758 <unknown>
-#16 0x584d11fc88f5 <unknown>
-#17 0x584d11fdd922 <unknown>
-#18 0x7c70bbcabdeb <unknown>
-#19 0x7c70bbd3f4dc <unknown>
+#0 0x587d4e15008a <unknown>
+#1 0x587d4d943935 <unknown>
+#2 0x587d4d984dd1 <unknown>
+#3 0x587d4d984fc1 <unknown>
+#4 0x587d4d9c3464 <unknown>
+#5 0x587d4d9c1ae3 <unknown>
+#6 0x587d4d9c13f1 <unknown>
+#7 0x587d4d97bc27 <unknown>
+#8 0x587d4d97af3e <unknown>
+#9 0x587d4d97ba11 <unknown>
+#10 0x587d4e111a3c <unknown>
+#11 0x587d4e11027b <unknown>
+#12 0x587d4e0faf25 <unknown>
+#13 0x587d4e110eaa <unknown>
+#14 0x587d4e0e33e9 <unknown>
+#15 0x587d4e139758 <unknown>
+#16 0x587d4e1398f5 <unknown>
+#17 0x587d4e14e922 <unknown>
+#18 0x79504b0abdeb <unknown>
+#19 0x79504b13f4dc <unknown>
 
