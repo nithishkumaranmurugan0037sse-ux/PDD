@@ -45,11 +45,14 @@ export function AuthProvider({ children }) {
       display_name: displayName,
       consent_given: true,
     });
+    if (res.email_confirmation_required || !res.access_token) {
+      return { emailConfirmationRequired: true, user: res.user };
+    }
     setToken(res.access_token);
     setUser(res.user);
     localStorage.setItem('generisk_token', res.access_token);
     localStorage.setItem('generisk_user', JSON.stringify(res.user));
-    return res.user;
+    return { emailConfirmationRequired: false, user: res.user };
   };
 
   const logout = () => {

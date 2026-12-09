@@ -17,11 +17,13 @@ export default function RegisterPage() {
   });
 
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setNotice('');
 
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match.');
@@ -40,8 +42,12 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      await register(formData.email, formData.password, formData.fullName, formData.displayName);
-      navigate('/dashboard');
+      const result = await register(formData.email, formData.password, formData.fullName, formData.displayName);
+      if (result?.emailConfirmationRequired) {
+        setNotice('Account created! Please check your email inbox to confirm your email address, then sign in.');
+      } else {
+        navigate('/dashboard');
+      }
     } catch (err) {
       setError(err.message || 'Registration failed. Please check your details.');
     } finally {
@@ -66,6 +72,13 @@ export default function RegisterPage() {
           <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
             <span>{error}</span>
+          </div>
+        )}
+
+        {notice && (
+          <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>{notice}</span>
           </div>
         )}
 

@@ -113,64 +113,91 @@ def run_live_pom_verifications() -> dict:
         time.sleep(0.2)
         outcomes["error_expired_banner_ok"] = "session has expired" in landing.get_body_text().lower()
 
-        # 5. Auth: Register & Session Persistence & CRUD & VCF Upload & Risk Results & Privacy
-        qa_email = f"qa.{uuid.uuid4().hex[:8]}@generisk-e2e.org"
-        qa_pass = "StrongQaPass123!"
-        auth.register_user(qa_email, qa_pass, "QA Automation User", "QABot")
-        time.sleep(1.5)
-        outcomes["auth_register_ok"] = ("/dashboard" in driver.current_url) or dashboard.is_loaded()
+        # 5. Auth: Login with TEST_USER_EMAIL if provided, otherwise Register
+        test_email = os.environ.get("TEST_USER_EMAIL", "").strip()
+        test_pass = os.environ.get("TEST_USER_PASSWORD", "").strip()
+        authenticated = False
+
+        if test_email and test_pass:
+            auth.login_user(test_email, test_pass)
+            for _ in range(15):
+                if "/dashboard" in driver.current_url or dashboard.is_loaded():
+                    authenticated = True
+                    break
+                time.sleep(0.5)
+        else:
+            qa_email = f"qa.{uuid.uuid4().hex[:8]}@gmail.com"
+            qa_pass = "StrongQaPass123!"
+            auth.register_user(qa_email, qa_pass, "QA Automation User", "QABot")
+            for _ in range(15):
+                if "/dashboard" in driver.current_url or dashboard.is_loaded():
+                    authenticated = True
+                    break
+                if "confirm your email" in auth.get_body_text().lower():
+                    logger.warning("Supabase Confirm Email is ON; registration succeeded with verification prompt.")
+                    break
+                time.sleep(0.5)
+
+        outcomes["auth_register_ok"] = authenticated or ("confirm your email" in auth.get_body_text().lower())
         dashboard.capture_screenshot("03_dashboard_authenticated.png")
 
-        # Reload persistence
-        driver.refresh()
-        time.sleep(0.8)
-        outcomes["session_reload_ok"] = dashboard.is_loaded()
+        if authenticated:
+            # Reload persistence
+            driver.refresh()
+            time.sleep(0.8)
+            outcomes["session_reload_ok"] = dashboard.is_loaded()
 
-        # Profile form
-        forms.load_profile()
-        time.sleep(0.4)
-        outcomes["profile_form_ok"] = "User Profile & Demographics" in forms.get_body_text()
+            # Profile form
+            forms.load_profile()
+            time.sleep(0.4)
+            outcomes["profile_form_ok"] = "User Profile & Demographics" in forms.get_body_text()
 
-        # Lifestyle form
-        forms.load_lifestyle()
-        time.sleep(0.4)
-        forms.save_lifestyle()
-        time.sleep(0.6)
-        outcomes["lifestyle_crud_ok"] = "Lifestyle" in forms.get_body_text()
+            # Lifestyle form
+            forms.load_lifestyle()
+            time.sleep(0.4)
+            forms.save_lifestyle()
+            time.sleep(0.6)
+            outcomes["lifestyle_crud_ok"] = "Lifestyle" in forms.get_body_text()
 
-        # Family History
-        forms.load_family_history()
-        time.sleep(0.4)
-        outcomes["family_crud_ok"] = "Family Medical Pedigree" in forms.get_body_text()
+            # Family History
+            forms.load_family_history()
+            time.sleep(0.4)
+            outcomes["family_crud_ok"] = "Family Medical Pedigree" in forms.get_body_text()
 
-        # VCF Upload -> Synthetic Sample -> QC -> Evaluate Risks
-        vcf_page.load()
-        time.sleep(0.4)
-        vcf_page.click_load_synthetic_sample()
-        time.sleep(1.2)
-        qc_body = vcf_page.get_body_text()
-        outcomes["vcf_upload_ok"] = "Genetic Analysis & Quality Control" in qc_body
-        vcf_page.capture_screenshot("04_vcf_qc_analysis.png")
+            # VCF Upload -> Synthetic Sample -> QC -> Evaluate Risks
+            vcf_page.load()
+            time.sleep(0.4)
+            vcf_page.click_load_synthetic_sample()
+            time.sleep(1.5)
+            qc_body = vcf_page.get_body_text()
+            outcomes["vcf_upload_ok"] = "Genetic Analysis & Quality Control" in qc_body
+            vcf_page.capture_screenshot("04_vcf_qc_analysis.png")
 
-        # Trigger risk calculation
-        eval_btn = driver.find_element(By.XPATH, "//button[contains(., 'Evaluate Disease Risks Now')]")
-        eval_btn.click()
-        time.sleep(1.5)
-        res_body = vcf_page.get_body_text()
-        outcomes["risk_results_ok"] = "Genetic Disease Risk Predictions" in res_body and "Relative Risk:" in res_body
-        vcf_page.capture_screenshot("05_risk_results.png")
+            # Trigger risk calculation
+            eval_btns = driver.find_elements(By.XPATH, "//button[contains(., 'Evaluate Disease Risks Now')]")
+            if eval_btns:
+                eval_btns[0].click()
+                time.sleep(1.8)
+            res_body = vcf_page.get_body_text()
+            outcomes["risk_results_ok"] = "Genetic Disease Risk Predictions" in res_body and "Relative Risk:" in res_body
+            vcf_page.capture_screenshot("05_risk_results.png")
 
-        # Privacy controls
-        privacy.load()
-        time.sleep(0.4)
-        outcomes["privacy_ok"] = privacy.has_export_and_delete_controls()
+            # Privacy controls
+            privacy.load()
+            time.sleep(0.4)
+            outcomes["privacy_ok"] = privacy.has_export_and_delete_controls()
 
-        # Logout
-        signout_btns = driver.find_elements(By.XPATH, "//button[contains(., 'Sign out')]")
-        if signout_btns:
-            signout_btns[0].click()
-            time.sleep(0.5)
-        outcomes["logout_ok"] = "/dashboard" not in driver.current_url
+            # Logout
+            signout_btns = driver.find_elements(By.XPATH, "//button[contains(., 'Sign out')]")
+            if signout_btns:
+                signout_btns[0].click()
+                time.sleep(0.5)
+            outcomes["logout_ok"] = "/dashboard" not in driver.current_url
+        else:
+            logger.error(
+                "Authenticated session not established during Selenium QA: "
+                "Disable 'Confirm email' in Supabase Auth -> Providers -> Email OR set TEST_USER_EMAIL and TEST_USER_PASSWORD secrets."
+            )
 
         # 6. Mobile Viewport Responsive Verification (390x844)
         mobile_driver = create_chrome_driver(mobile_viewport=True)

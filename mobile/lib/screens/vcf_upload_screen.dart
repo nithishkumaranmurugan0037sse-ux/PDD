@@ -25,14 +25,10 @@ class _VcfUploadScreenState extends State<VcfUploadScreen> {
     });
 
     try {
-      final result = await FilePicker.platform.pickFiles(
-        type: FileType.any,
-        withData: true,
-      );
+      final file = await FilePicker.pickFile();
 
-      if (result == null || result.files.isEmpty) return;
+      if (file == null) return;
 
-      final file = result.files.first;
       final name = file.name;
 
       if (!name.endsWith('.vcf') && !name.endsWith('.vcf.gz')) {
@@ -40,8 +36,8 @@ class _VcfUploadScreenState extends State<VcfUploadScreen> {
         return;
       }
 
-      final bytes = file.bytes;
-      if (bytes == null) {
+      final bytes = await file.readAsBytes();
+      if (bytes.isEmpty) {
         setState(() => _error = 'Unable to read file bytes from device storage.');
         return;
       }

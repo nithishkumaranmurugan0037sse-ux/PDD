@@ -128,7 +128,15 @@ export const api = {
           policy_version: 'v1.0',
         });
       }
-      return { access_token: data.session?.access_token || 'pending-email-verify', token_type: 'bearer', user: profile };
+      if (!data.session) {
+        return {
+          access_token: null,
+          email_confirmation_required: true,
+          token_type: 'bearer',
+          user: profile,
+        };
+      }
+      return { access_token: data.session.access_token, token_type: 'bearer', user: profile };
     }
 
     // Sandbox

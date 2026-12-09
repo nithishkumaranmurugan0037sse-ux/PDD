@@ -47,6 +47,9 @@ jobs:
           exit 1
 
       - name: Stage 8, 9 & 10 - Execute 470 Live Selenium E2E Tests & Generate Excel/HTML Reports
+        env:
+          TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
         run: python automation/selenium/runners/run_selenium_suite.py
 
       - name: Stage 11 - Upload All Selenium Artifacts (30 Days)

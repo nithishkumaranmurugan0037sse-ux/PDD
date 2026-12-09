@@ -221,54 +221,65 @@ ALTER TABLE public.disease_catalog ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.assessment_model_versions ENABLE ROW LEVEL SECURITY;
 
 -- Policies for public.profiles
+DROP POLICY IF EXISTS "Users can view their own profile" ON public.profiles;
 CREATE POLICY "Users can view their own profile"
     ON public.profiles FOR SELECT
     USING (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Users can update their own profile" ON public.profiles;
 CREATE POLICY "Users can update their own profile"
     ON public.profiles FOR UPDATE
     USING (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Users can insert their own profile" ON public.profiles;
 CREATE POLICY "Users can insert their own profile"
     ON public.profiles FOR INSERT
     WITH CHECK (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Users can delete their own profile" ON public.profiles;
 CREATE POLICY "Users can delete their own profile"
     ON public.profiles FOR DELETE
     USING (auth.uid() = id);
 
 -- Policies for public.lifestyle_assessments
+DROP POLICY IF EXISTS "Users can manage their own lifestyle data" ON public.lifestyle_assessments;
 CREATE POLICY "Users can manage their own lifestyle data"
     ON public.lifestyle_assessments FOR ALL
     USING (auth.uid() = user_id)
     WITH CHECK (auth.uid() = user_id);
 
 -- Policies for public.family_history
+DROP POLICY IF EXISTS "Users can manage their own family history" ON public.family_history;
 CREATE POLICY "Users can manage their own family history"
     ON public.family_history FOR ALL
     USING (auth.uid() = user_id)
     WITH CHECK (auth.uid() = user_id);
 
 -- Policies for public.genetic_file_metadata
+DROP POLICY IF EXISTS "Users can manage their own genetic files" ON public.genetic_file_metadata;
 CREATE POLICY "Users can manage their own genetic files"
     ON public.genetic_file_metadata FOR ALL
     USING (auth.uid() = user_id)
     WITH CHECK (auth.uid() = user_id);
 
 -- Policies for public.risk_assessments
+DROP POLICY IF EXISTS "Users can view their own risk assessments" ON public.risk_assessments;
 CREATE POLICY "Users can view their own risk assessments"
     ON public.risk_assessments FOR SELECT
     USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can create their own risk assessments" ON public.risk_assessments;
 CREATE POLICY "Users can create their own risk assessments"
     ON public.risk_assessments FOR INSERT
     WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can delete their own risk assessments" ON public.risk_assessments;
 CREATE POLICY "Users can delete their own risk assessments"
     ON public.risk_assessments FOR DELETE
     USING (auth.uid() = user_id);
 
 -- Policies for public.risk_assessment_findings
+DROP POLICY IF EXISTS "Users can view findings for their own assessments" ON public.risk_assessment_findings;
 CREATE POLICY "Users can view findings for their own assessments"
     ON public.risk_assessment_findings FOR SELECT
     USING (
@@ -280,19 +291,23 @@ CREATE POLICY "Users can view findings for their own assessments"
     );
 
 -- Policies for public.consent_records
+DROP POLICY IF EXISTS "Users can view their own consent records" ON public.consent_records;
 CREATE POLICY "Users can view their own consent records"
     ON public.consent_records FOR SELECT
     USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can create their own consent records" ON public.consent_records;
 CREATE POLICY "Users can create their own consent records"
     ON public.consent_records FOR INSERT
     WITH CHECK (auth.uid() = user_id);
 
 -- Public read policies for catalog and model tables
+DROP POLICY IF EXISTS "Public read for disease catalog" ON public.disease_catalog;
 CREATE POLICY "Public read for disease catalog"
     ON public.disease_catalog FOR SELECT
     USING (true);
 
+DROP POLICY IF EXISTS "Public read for model versions" ON public.assessment_model_versions;
 CREATE POLICY "Public read for model versions"
     ON public.assessment_model_versions FOR SELECT
     USING (true);
