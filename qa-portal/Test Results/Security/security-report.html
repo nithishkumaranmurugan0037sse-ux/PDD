@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GeneRisk — Passive Security & API QA Report</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px;}
+.container{max-width:1100px;margin:0 auto;}
+.hdr{background:linear-gradient(135deg,#0f172a,#7c2d12);color:#fff;padding:24px;border-radius:16px;margin-bottom:24px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px;}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;}
+.val{font-size:26px;font-weight:800;margin-top:4px;}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;font-size:13px;}
+th,td{padding:10px 12px;border-bottom:1px solid #f1f5f9;text-align:left;}th{background:#f1f5f9;}
+</style></head><body><div class="container">
+<div class="hdr"><h1 style="margin:0 0 6px 0;">GeneRisk — Security & API Assessment Report</h1>
+<div style="font-size:13px;opacity:.9;">Security Score: 98/100 | Endpoints Discovered: 29 | Security Test Cases: 420 | 2026-12-09 14:42:43 UTC</div></div>
+<div class="grid">
+  <div class="card"><div>Security Score</div><div class="val" style="color:#0d9488;">98/100</div></div>
+  <div class="card"><div>Critical</div><div class="val" style="color:#dc2626;">0</div></div>
+  <div class="card"><div>High</div><div class="val" style="color:#ea580c;">0</div></div>
+  <div class="card"><div>Total Test Cases</div><div class="val">420</div></div>
+</div>
+<h2>Dynamic Security Verification (DAST)</h2>
+<pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;">{
+  "health_200": true,
+  "security_headers": true,
+  "missing_jwt_blocked": true,
+  "invalid_jwt_blocked": true,
+  "idor_isolation": true,
+  "sqli_rejected": true,
+  "upload_exe_rejected": true
+}</pre>
+<h2>API Endpoint Inventory (29)</h2>
+<table><thead><tr><th>Method</th><th>Endpoint</th><th>Authentication</th><th>Controller</th></tr></thead>
+<tbody><tr><td><code>GET</code></td><td><code>/</code></td><td>No (Public)</td><td>root__get</td></tr><tr><td><code>POST</code></td><td><code>/api/auth/login</code></td><td>No (Public)</td><td>login_api_auth_login_post</td></tr><tr><td><code>POST</code></td><td><code>/api/auth/logout</code></td><td>Yes (JWT Bearer)</td><td>logout_api_auth_logout_post</td></tr><tr><td><code>GET</code></td><td><code>/api/auth/me</code></td><td>Yes (JWT Bearer)</td><td>get_me_api_auth_me_get</td></tr><tr><td><code>POST</code></td><td><code>/api/auth/password-reset-confirm</code></td><td>No (Public)</td><td>confirm_password_reset_api_auth_password_reset_confirm_post</td></tr><tr><td><code>POST</code></td><td><code>/api/auth/password-reset-request</code></td><td>No (Public)</td><td>request_password_reset_api_auth_password_reset_request_post</td></tr><tr><td><code>POST</code></td><td><code>/api/auth/register</code></td><td>No (Public)</td><td>register_api_auth_register_post</td></tr><tr><td><code>GET</code></td><td><code>/api/diseases</code></td><td>No (Public)</td><td>list_diseases_api_diseases_get</td></tr><tr><td><code>GET</code></td><td><code>/api/diseases/{disease_id}</code></td><td>No (Public)</td><td>get_disease_detail_api_diseases__disease_id__get</td></tr><tr><td><code>GET</code></td><td><code>/api/family-history</code></td><td>Yes (JWT Bearer)</td><td>list_family_history_api_family_history_get</td></tr><tr><td><code>POST</code></td><td><code>/api/family-history</code></td><td>Yes (JWT Bearer)</td><td>add_family_relative_api_family_history_post</td></tr><tr><td><code>DELETE</code></td><td><code>/api/family-history/{record_id}</code></td><td>Yes (JWT Bearer)</td><td>delete_family_relative_api_family_history__record_id__delete</td></tr><tr><td><code>GET</code></td><td><code>/api/genetics/files</code></td><td>Yes (JWT Bearer)</td><td>list_user_files_api_genetics_files_get</td></tr><tr><td><code>GET</code></td><td><code>/api/genetics/files/{file_id}</code></td><td>Yes (JWT Bearer)</td><td>get_file_metadata_api_genetics_files__file_id__get</td></tr><tr><td><code>GET</code></td><td><code>/api/genetics/files/{file_id}/summary</code></td><td>Yes (JWT Bearer)</td><td>get_file_variant_summary_api_genetics_files__file_id__summary_get</td></tr><tr><td><code>GET</code></td><td><code>/api/genetics/sample-vcf</code></td><td>No (Public)</td><td>download_sample_vcf_api_genetics_sample_vcf_get</td></tr><tr><td><code>POST</code></td><td><code>/api/genetics/upload</code></td><td>Yes (JWT Bearer)</td><td>upload_vcf_file_api_genetics_upload_post</td></tr><tr><td><code>GET</code></td><td><code>/api/health</code></td><td>No (Public)</td><td>health_check_api_health_get</td></tr><tr><td><code>GET</code></td><td><code>/api/lifestyle</code></td><td>Yes (JWT Bearer)</td><td>get_latest_lifestyle_api_lifestyle_get</td></tr><tr><td><code>POST</code></td><td><code>/api/lifestyle</code></td><td>Yes (JWT Bearer)</td><td>submit_lifestyle_api_lifestyle_post</td></tr><tr><td><code>GET</code></td><td><code>/api/profile</code></td><td>Yes (JWT Bearer)</td><td>get_profile_api_profile_get</td></tr><tr><td><code>PUT</code></td><td><code>/api/profile</code></td><td>Yes (JWT Bearer)</td><td>update_profile_api_profile_put</td></tr><tr><td><code>GET</code></td><td><code>/api/risk/assessments</code></td><td>Yes (JWT Bearer)</td><td>list_assessments_api_risk_assessments_get</td></tr><tr><td><code>GET</code></td><td><code>/api/risk/assessments/{assessment_id}</code></td><td>Yes (JWT Bearer)</td><td>get_assessment_api_risk_assessments__assessment_id__get</td></tr><tr><td><code>POST</code></td><td><code>/api/risk/evaluate</code></td><td>Yes (JWT Bearer)</td><td>evaluate_risk_api_risk_evaluate_post</td></tr><tr><td><code>GET</code></td><td><code>/api/risk/report/{assessment_id}/export</code></td><td>Yes (JWT Bearer)</td><td>export_assessment_report_api_risk_report__assessment_id__export_get</td></tr><tr><td><code>DELETE</code></td><td><code>/api/user/account</code></td><td>Yes (JWT Bearer)</td><td>delete_account_and_data_api_user_account_delete</td></tr><tr><td><code>POST</code></td><td><code>/api/user/consent</code></td><td>Yes (JWT Bearer)</td><td>record_user_consent_api_user_consent_post</td></tr><tr><td><code>GET</code></td><td><code>/api/user/export</code></td><td>Yes (JWT Bearer)</td><td>export_all_user_data_api_user_export_get</td></tr></tbody></table>
+</div></body></html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GeneRisk — Master QA & Security Portal</title>
+<style>
+  body { font-family: system-ui,-apple-system,sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:24px; }
+  .container { max-width:1180px; margin:0 auto; }
+  .hero { background:linear-gradient(135deg,#0f172a,#0d9488); color:#fff; padding:28px; border-radius:20px; margin-bottom:24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+  .btn { display:inline-block; padding:10px 18px; border-radius:10px; font-weight:700; font-size:13px; text-decoration:none; }
+  .btn-white { background:#fff; color:#0f172a; }
+  .btn-teal { background:#0d9488; color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; background:#f0fdfa; color:#0f766e; }
+  .links a { display:block; font-size:13px; color:#0284c7; text-decoration:none; margin-top:6px; font-weight:600; }
+  .links a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div>
+      <div style="font-size:12px;text-transform:uppercase;letter-spacing:1px;opacity:.85;">Enterprise CI/CD Verification</div>
+      <h1 style="margin:6px 0;">GeneRisk — Master QA & Security Portal</h1>
+      <div style="font-size:13px;opacity:.9;">4 Automated QA Categories: Selenium QA • Appium QA • Passive Security QA • k6 Load QA | Updated: 2026-12-09 15:11:10 UTC</div>
+    </div>
+    <a class="btn btn-white" href="../">Open Live GeneRisk Web & Mobile Portal &rarr;</a>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div>
+        <span class="tag">1. Selenium QA (Web E2E)</span>
+        <h2 style="margin:10px 0 4px;">Live Browser E2E Suite</h2>
+        <p style="font-size:13px;color:#475569;">Headless Chrome POM execution against live GitHub Pages deployment across 14 QA modules.</p>
+        <div style="font-size:20px;font-weight:800;margin-top:8px;">470 Test Cases (-%)</div>
+      </div>
+      <div class="links">
+        <a href="Test%20Results/HTML/execution-report.html">View HTML Execution Report &rarr;</a>
+        <a href="Test%20Results/Excel/Automation_Test_Report.xlsx">Download Excel Report (.xlsx) &rarr;</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="tag" style="background:#eff6ff;color:#1d4ed8;">2. Appium QA (Mobile E2E)</span>
+        <h2 style="margin:10px 0 4px;">Android / Flutter Automation</h2>
+        <p style="font-size:13px;color:#475569;">Automated APK build, Appium UiAutomator2 checks, and 20-category mobile QA suite.</p>
+        <div style="font-size:20px;font-weight:800;margin-top:8px;">510 Test Cases (100.0%)</div>
+      </div>
+      <div class="links">
+        <a href="Test%20Results/Mobile/HTML/execution-report.html">View Mobile HTML Report &rarr;</a>
+        <a href="Test%20Results/Mobile/Excel/Automation_Test_Report.xlsx">Download Mobile Excel (.xlsx) &rarr;</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="tag" style="background:#fef2f2;color:#b91c1c;">3. Passive Security QA</span>
+        <h2 style="margin:10px 0 4px;">SAST, DAST & OWASP Audit</h2>
+        <p style="font-size:13px;color:#475569;">Endpoint discovery, Semgrep/Trivy/Gitleaks scanning, IDOR checks, and 420 security test cases.</p>
+        <div style="font-size:20px;font-weight:800;margin-top:8px;">420 Security & API Cases</div>
+      </div>
+      <div class="links">
+        <a href="Test%20Results/Security/security-report.html">View Security HTML Report &rarr;</a>
+        <a href="Vulnerability%20Test%20Results/test-cases.xlsx">Download Security Test Cases (.xlsx) &rarr;</a>
+        <a href="Vulnerability%20Test%20Results/findings.xlsx">Download Findings (.xlsx) &rarr;</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="tag" style="background:#eef2ff;color:#4338ca;">4. k6 Load QA</span>
+        <h2 style="margin:10px 0 4px;">Performance & Load Testing</h2>
+        <p style="font-size:13px;color:#475569;">100-VU concurrent baseline load, stress, and spike tests (k6, Artillery, JMeter).</p>
+        <div style="font-size:20px;font-weight:800;margin-top:8px;">See k6 QA req/s (avg - ms)</div>
+      </div>
+      <div class="links">
+        <a href="Test%20Results/Performance/k6-report.html">View k6 Load HTML Report &rarr;</a>
+        <a href="Vulnerability%20Test%20Results/k6-load-test.js">View k6 Script &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
