@@ -68,7 +68,10 @@ class RiskAssessmentCalculator:
             keywords = {
                 "hereditary_breast_ovarian_cancer": ["breast", "ovarian", "brca"],
                 "familial_hypercholesterolemia": ["cholesterol", "hypercholesterolemia", "heart attack", "statin"],
-                "lynch_syndrome_colorectal": ["colon", "colorectal", "bowel", "lynch"]
+                "lynch_syndrome_colorectal": ["colon", "colorectal", "bowel", "lynch"],
+                "venous_thromboembolism": ["thrombosis", "dvt", "clot", "embolism", "thrombophilia"],
+                "hereditary_hemochromatosis": ["hemochromatosis", "iron", "cirrhosis", "liver"],
+                "alpha_1_antitrypsin_deficiency": ["alpha-1", "antitrypsin", "emphysema", "copd"],
             }.get(disease_id, [])
 
             for fam in family_history:
@@ -80,12 +83,15 @@ class RiskAssessmentCalculator:
         if pathogenic_detected:
             category = "pathogenic_variant_detected"
             relative_risk = round(carrier_variant.get("odds_ratio", 10.0), 2)
-            if disease_id == "hereditary_breast_ovarian_cancer":
-                absolute_risk = 58.0 # High penetrance BRCA lifetime risk
-            elif disease_id == "familial_hypercholesterolemia":
-                absolute_risk = 50.0
-            else:
-                absolute_risk = 52.0
+            penetrance_map = {
+                "hereditary_breast_ovarian_cancer": 58.0,
+                "familial_hypercholesterolemia": 50.0,
+                "lynch_syndrome_colorectal": 52.0,
+                "venous_thromboembolism": 32.0,
+                "hereditary_hemochromatosis": 28.0,
+                "alpha_1_antitrypsin_deficiency": 35.0,
+            }
+            absolute_risk = penetrance_map.get(disease_id, 45.0)
             confidence = "high" if findings else "moderate"
             genetic_summary = f"Identified high-impact pathogenic variant {carrier_variant.get('variant_id')} in {carrier_variant.get('gene_symbol')}."
         elif family_matches:
@@ -190,10 +196,10 @@ class RiskAssessmentCalculator:
             # Smoking
             smoking = lifestyle.get("smoking_status", "never")
             if "current" in smoking:
-                life_mult *= 1.6 if disease_id == "coronary_artery_disease" else 1.3
+                life_mult *= 1.8 if disease_id == "age_related_macular_degeneration" else (1.6 if disease_id == "coronary_artery_disease" else 1.3)
                 lifestyle_notes.append("Active tobacco smoking")
             elif smoking == "former":
-                life_mult *= 1.15
+                life_mult *= 1.25 if disease_id == "age_related_macular_degeneration" else 1.15
                 lifestyle_notes.append("Former tobacco use")
 
             # Physical Activity
@@ -228,7 +234,9 @@ class RiskAssessmentCalculator:
         if family_history:
             target_keywords = {
                 "type_2_diabetes": ["diabetes", "t2d", "sugar"],
-                "coronary_artery_disease": ["heart attack", "coronary", "cad", "angina", "stent", "bypass"]
+                "coronary_artery_disease": ["heart attack", "coronary", "cad", "angina", "stent", "bypass"],
+                "atrial_fibrillation": ["atrial fibrillation", "afib", "arrhythmia", "stroke"],
+                "age_related_macular_degeneration": ["macular", "amd", "vision loss", "retina"],
             }.get(disease_id, [])
 
             for fam in family_history:
@@ -320,6 +328,12 @@ class RiskAssessmentCalculator:
                 recs.append("Obtain comprehensive lipid panel and discuss high-potency statin or PCSK9-targeted lipid-lowering therapy.")
             elif disease_id == "lynch_syndrome_colorectal":
                 recs.append("Schedule high-resolution surveillance colonoscopy with a gastroenterologist.")
+            elif disease_id == "venous_thromboembolism":
+                recs.append("Inform your physician before surgery, long-haul flights, or starting estrogen-containing medications.")
+            elif disease_id == "hereditary_hemochromatosis":
+                recs.append("Request a fasting serum ferritin and transferrin saturation iron panel from your physician.")
+            elif disease_id == "alpha_1_antitrypsin_deficiency":
+                recs.append("Request serum alpha-1 antitrypsin quantification and avoid all active or passive tobacco smoke.")
             return recs
 
         if disease_id == "type_2_diabetes":
@@ -338,6 +352,18 @@ class RiskAssessmentCalculator:
             else:
                 recs.append("Continue periodic blood pressure and lipid profile surveillance every 4-6 years.")
                 recs.append("Sustain a heart-healthy dietary and aerobic physical fitness routine.")
+        elif disease_id == "atrial_fibrillation":
+            if category in ["significantly_elevated", "moderately_elevated"]:
+                recs.append("Discuss irregular pulse screening or 12-lead ECG evaluation with a cardiologist.")
+                recs.append("Optimize blood pressure (< 120/80 mmHg), screen for sleep apnea, and minimize alcohol intake.")
+            else:
+                recs.append("Maintain blood pressure control, aerobic conditioning, and routine annual cardiac checkups.")
+        elif disease_id == "age_related_macular_degeneration":
+            if category in ["significantly_elevated", "moderately_elevated"]:
+                recs.append("Schedule a baseline dilated retinal exam with an ophthalmologist or optometrist.")
+                recs.append("Eliminate tobacco smoking and consume lutein/zeaxanthin-rich leafy green vegetables.")
+            else:
+                recs.append("Continue routine dilated eye exams every 1-2 years starting at age 55 and wear UV-protective eyewear.")
         else:
             if has_family_hx:
                 recs.append("Review documented family health history with your primary healthcare provider.")

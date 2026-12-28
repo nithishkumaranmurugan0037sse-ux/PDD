@@ -122,6 +122,95 @@ DISEASE_CATALOG: Dict[str, Dict[str, Any]] = {
             {"source": "InSiGHT MMR Database", "pmid": "24362816"}
         ],
         "last_reviewed_date": "2026-07-04"
+    },
+    "venous_thromboembolism": {
+        "id": "venous_thromboembolism",
+        "name": "Venous Thromboembolism & Thrombophilia (VTE)",
+        "category": "Cardiovascular",
+        "overview": "Venous Thromboembolism encompasses deep vein thrombosis (DVT) and pulmonary embolism (PE), frequently influenced by inherited hypercoagulable variants alongside immobility, surgery, or hormone exposure.",
+        "biological_basis": "Factor V Leiden (F5 rs6025) induces activated protein C resistance, while Prothrombin G20210A (F2 rs1799963) elevates plasma prothrombin levels, increasing fibrin clot stability.",
+        "key_genes": ["F5", "F2", "ABO", "PROC", "PROS1", "SERPINC1"],
+        "symptoms": ["Unilateral leg swelling, warmth, or calf pain", "Sudden shortness of breath", "Pleuritic chest pain", "Rapid heart rate"],
+        "risk_factors": ["Factor V Leiden or Prothrombin G20210A variant", "Prolonged immobilization or long-haul travel", "Major surgery", "Estrogen-containing therapy", "Family history of DVT/PE"],
+        "prevention_guidelines": ["Maintain hydration and leg mobility during long travel", "Discuss perioperative thromboprophylaxis with surgeons", "Review estrogen-therapy risks if carrying F5/F2 variants"],
+        "screening_recommendations": ["Targeted thrombophilia counseling for individuals with unprovoked VTE before age 50 or strong first-degree family history."],
+        "consultation_advice": "Consult a hematologist or primary physician before starting hormonal therapy or undergoing major surgery. Seek emergency care for acute calf swelling or unexplained shortness of breath.",
+        "evidence_sources": [
+            {"source": "ASH Clinical Practice Guidelines on VTE", "pmid": "23900608"},
+            {"source": "ClinVar Thrombophilia Panel", "pmid": "28174134"}
+        ],
+        "last_reviewed_date": "2026-09-01"
+    },
+    "atrial_fibrillation": {
+        "id": "atrial_fibrillation",
+        "name": "Atrial Fibrillation (AFib)",
+        "category": "Cardiovascular",
+        "overview": "Atrial Fibrillation is the most common sustained cardiac arrhythmia, characterized by rapid, disorganized atrial electrical firing that increases risks of heart failure and thromboembolic stroke.",
+        "biological_basis": "GWAS studies identify major arrhythmia susceptibility loci near PITX2 (4q25), ZFHX3 (16q22), and ion-channel gene KCNN3 (1q21) governing atrial action potentials.",
+        "key_genes": ["PITX2 (4q25)", "ZFHX3", "KCNN3", "TTN", "SCN5A"],
+        "symptoms": ["Irregular or racing palpitations", "Exertional fatigue or reduced exercise tolerance", "Lightheadedness", "Shortness of breath"],
+        "risk_factors": ["4q25 / PITX2 risk alleles", "Hypertension", "Obstructive sleep apnea", "Excess alcohol intake", "Structural heart disease"],
+        "prevention_guidelines": ["Maintain blood pressure < 120/80 mmHg", "Screen and treat sleep apnea", "Moderate or avoid alcohol intake", "Regular moderate aerobic exercise"],
+        "screening_recommendations": ["AHA/ACC recommends opportunistic pulse check or ECG rhythm evaluation during routine adult clinical visits, especially age >= 65 or with symptoms."],
+        "consultation_advice": "Discuss palpitations or wearable irregular-rhythm alerts with a cardiologist for 12-lead ECG confirmation.",
+        "evidence_sources": [
+            {"source": "AFGen Consortium Meta-Analysis", "pmid": "22690879"}
+        ],
+        "last_reviewed_date": "2026-09-05"
+    },
+    "hereditary_hemochromatosis": {
+        "id": "hereditary_hemochromatosis",
+        "name": "Hereditary Hemochromatosis (HFE)",
+        "category": "Cardiometabolic",
+        "overview": "An autosomal recessive disorder of systemic iron regulation leading to excessive dietary iron absorption and progressive iron deposition in the liver, pancreas, heart, and joints.",
+        "biological_basis": "Loss-of-function variants in HFE (chiefly p.Cys282Tyr / C282Y and p.His63Asp / H63D) blunt hepatic hepcidin signaling, preventing normal suppression of intestinal ferroportin.",
+        "key_genes": ["HFE", "HJV", "HAMP", "TFR2", "SLC40A1"],
+        "symptoms": ["Chronic fatigue", "Metacarpophalangeal joint pain", "Elevated liver enzymes", "Bronze skin hyperpigmentation", "Secondary diabetes"],
+        "risk_factors": ["Homozygous HFE C282Y or compound C282Y/H63D genotype", "First-degree relative with hemochromatosis", "Excess alcohol or supplemental iron"],
+        "prevention_guidelines": ["Avoid unnecessary iron or vitamin C supplements", "Limit alcohol to protect hepatic function", "Therapeutic phlebotomy if iron overload is confirmed clinically"],
+        "screening_recommendations": ["AASLD recommends fasting transferrin saturation and serum ferritin screening for adults with HFE risk genotypes or affected first-degree relatives."],
+        "consultation_advice": "Share results with your physician to order a simple fasting iron panel (serum ferritin and transferrin saturation) before making dietary or phlebotomy decisions.",
+        "evidence_sources": [
+            {"source": "AASLD Practice Guidance on Hemochromatosis", "pmid": "11812557"},
+            {"source": "ClinVar HFE Expert Review", "pmid": "37176017"}
+        ],
+        "last_reviewed_date": "2026-09-10"
+    },
+    "age_related_macular_degeneration": {
+        "id": "age_related_macular_degeneration",
+        "name": "Age-Related Macular Degeneration (AMD)",
+        "category": "Ophthalmology",
+        "overview": "A progressive degenerative disorder of the central retina (macula) that is a leading cause of central vision impairment in adults over age 55.",
+        "biological_basis": "Driven strongly by alternative complement pathway dysregulation (CFH Y402H, C3 R102G) and the 10q26 ARMS2/HTRA1 locus, amplified markedly by tobacco smoke oxidative stress.",
+        "key_genes": ["CFH", "ARMS2", "C3", "CFB", "HTRA1"],
+        "symptoms": ["Distorted straight lines (metamorphopsia)", "Blurred central reading vision", "Dark central scotoma", "Difficulty adapting to dim lighting"],
+        "risk_factors": ["CFH and ARMS2 risk alleles", "Tobacco smoking (doubles/triples AMD progression)", "Age > 55", "Low dietary carotenoid intake"],
+        "prevention_guidelines": ["Complete tobacco smoking cessation", "Leafy green diet rich in lutein and zeaxanthin", "UV-blocking eyewear", "AREDS2 supplementation only when advised by an ophthalmologist"],
+        "screening_recommendations": ["AAO recommends comprehensive dilated eye exams every 1-2 years starting at age 55, or sooner with family history or visual distortion."],
+        "consultation_advice": "Schedule a baseline dilated retinal examination with an optometrist or ophthalmologist, especially if you smoke or notice wavy lines on an Amsler grid.",
+        "evidence_sources": [
+            {"source": "Klein et al. CFH Discovery", "pmid": "16360656"},
+            {"source": "Yates et al. ARMS2 & C3 AMD GWAS", "pmid": "17569110"}
+        ],
+        "last_reviewed_date": "2026-09-12"
+    },
+    "alpha_1_antitrypsin_deficiency": {
+        "id": "alpha_1_antitrypsin_deficiency",
+        "name": "Alpha-1 Antitrypsin Deficiency (AATD)",
+        "category": "Pulmonary",
+        "overview": "An inherited serpinopathy caused by misfolding mutations in SERPINA1, reducing protective neutrophil elastase inhibition in the lungs and promoting early emphysema and hepatic injury.",
+        "biological_basis": "The Pi*Z (rs28929474) and Pi*S (rs17580) alleles alter alpha-1 antitrypsin folding, trapping polymers in hepatocytes and leaving pulmonary alveoli vulnerable to elastase damage.",
+        "key_genes": ["SERPINA1"],
+        "symptoms": ["Early-onset shortness of breath", "Chronic cough or wheezing", "Unexplained elevated liver transaminases", "Panniculitis (rare)"],
+        "risk_factors": ["Homozygous Pi*ZZ or compound Pi*SZ SERPINA1 genotypes", "Tobacco smoke or occupational dust exposure", "Family history of early-onset COPD/emphysema"],
+        "prevention_guidelines": ["Strict avoidance of active and passive tobacco smoke", "Avoid occupational airway irritants", "Annual influenza and pneumococcal vaccinations"],
+        "screening_recommendations": ["ATS/ERS guidelines recommend serum alpha-1 antitrypsin level testing and confirmatory phenotyping for all adults with early-onset COPD or unexplained liver disease."],
+        "consultation_advice": "Consult a pulmonologist or hepatologist for serum alpha-1 antitrypsin quantification and lung function spirometry.",
+        "evidence_sources": [
+            {"source": "ATS/ERS Statement on AATD", "pmid": "23696881"},
+            {"source": "SERPINA1 Population Genomics Cohort", "pmid": "37651347"}
+        ],
+        "last_reviewed_date": "2026-09-15"
     }
 }
 

@@ -1,0 +1,23 @@
+[
+  {
+    "condition_name": "Type 2 Diabetes",
+    "relationship": "parent",
+    "age_of_onset": 48,
+    "is_maternal": true,
+    "notes": "Mother diagnosed with Type 2 Diabetes managed with metformin and lifestyle changes."
+  },
+  {
+    "condition_name": "Coronary Artery Disease",
+    "relationship": "parent",
+    "age_of_onset": 52,
+    "is_maternal": false,
+    "notes": "Father had premature coronary stent placement at age 52."
+  },
+  {
+    "condition_name": "Type 2 Diabetes",
+    "relationship": "maternal_grandparent",
+    "age_of_onset": 61,
+    "is_maternal": true,
+    "notes": "Maternal grandmother diagnosed in early 60s."
+  }
+]

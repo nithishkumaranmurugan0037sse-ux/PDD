@@ -23,7 +23,7 @@ export default function DiseaseLibraryPage() {
     load();
   }, []);
 
-  const categories = ['all', 'Cardiometabolic', 'Cardiovascular', 'Oncology'];
+  const categories = ['all', ...Array.from(new Set(diseases.map((d) => d.category).filter(Boolean)))];
 
   const filtered = diseases.filter((d) => {
     const matchesCategory = category === 'all' || d.category === category;

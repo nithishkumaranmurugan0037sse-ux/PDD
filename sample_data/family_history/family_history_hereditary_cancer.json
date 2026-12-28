@@ -1,0 +1,23 @@
+[
+  {
+    "condition_name": "Breast Cancer",
+    "relationship": "parent",
+    "age_of_onset": 42,
+    "is_maternal": true,
+    "notes": "Mother diagnosed with early-onset breast cancer before age 50."
+  },
+  {
+    "condition_name": "Ovarian Cancer",
+    "relationship": "aunt_uncle",
+    "age_of_onset": 49,
+    "is_maternal": true,
+    "notes": "Maternal aunt diagnosed with ovarian cancer."
+  },
+  {
+    "condition_name": "Colorectal Cancer",
+    "relationship": "sibling",
+    "age_of_onset": 39,
+    "is_maternal": false,
+    "notes": "Sibling diagnosed with early-onset colon carcinoma (Lynch pattern)."
+  }
+]

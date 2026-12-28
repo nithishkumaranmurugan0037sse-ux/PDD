@@ -55,5 +55,55 @@ MODEL_REGISTRY: Dict[str, Dict[str, Any]] = {
         "type": "pathogenic_variant_screening",
         "target_population": "Adults with family history of gastrointestinal or endometrial cancers.",
         "limitations": "Detects point mutations in MLH1, MSH2, MSH6, and PMS2. Does not detect EPCAM 3' deletions unless structural variant calls exist. Clinical diagnosis requires CLIA confirmatory genetic testing."
+    },
+    "venous_thromboembolism": {
+        "model_version_id": "VTE_SCREEN_v1.0",
+        "disease_id": "venous_thromboembolism",
+        "name": "Venous Thromboembolism & Thrombophilia Screen",
+        "version": "1.0",
+        "baseline_lifetime_risk_pct": 4.5,
+        "type": "pathogenic_variant_screening",
+        "target_population": "Adults evaluating inherited deep vein thrombosis (DVT) and pulmonary embolism predisposition.",
+        "limitations": "Screens Factor V Leiden (F5), Prothrombin G20210A (F2), and ABO blood group determinants. Does not evaluate Protein C, Protein S, or Antithrombin III activity levels."
+    },
+    "atrial_fibrillation": {
+        "model_version_id": "AFIB_COMPOSITE_v1.0",
+        "disease_id": "atrial_fibrillation",
+        "name": "Atrial Fibrillation Polygenic Risk Model",
+        "version": "1.0",
+        "baseline_lifetime_risk_pct": 8.5,
+        "type": "polygenic_lifestyle_composite",
+        "target_population": "Adults aged 25-80 assessing multifactorial atrial arrhythmia predisposition.",
+        "limitations": "Educational polygenic and lifestyle estimate only; does not replace clinical 12-lead ECG, Holter rhythm monitoring, or CHA2DS2-VASc stroke stratification."
+    },
+    "hereditary_hemochromatosis": {
+        "model_version_id": "HFE_IRON_v1.0",
+        "disease_id": "hereditary_hemochromatosis",
+        "name": "Hereditary Hemochromatosis (HFE) Screen",
+        "version": "1.0",
+        "baseline_lifetime_risk_pct": 0.5,
+        "type": "pathogenic_variant_screening",
+        "target_population": "Adults screening for HFE C282Y and H63D iron-overload predisposition.",
+        "limitations": "Clinical diagnosis and phenotypic expression require fasting transferrin saturation and serum ferritin laboratory testing; penetrance varies significantly by sex and age."
+    },
+    "age_related_macular_degeneration": {
+        "model_version_id": "AMD_COMPOSITE_v1.0",
+        "disease_id": "age_related_macular_degeneration",
+        "name": "Age-Related Macular Degeneration (AMD) Model",
+        "version": "1.0",
+        "baseline_lifetime_risk_pct": 8.0,
+        "type": "polygenic_lifestyle_composite",
+        "target_population": "Adults evaluating complement and 10q26 retinal susceptibility alongside smoking history.",
+        "limitations": "Does not substitute for dilated retinal examination, optical coherence tomography (OCT), or ophthalmologic evaluation."
+    },
+    "alpha_1_antitrypsin_deficiency": {
+        "model_version_id": "AATD_SERPINA1_v1.0",
+        "disease_id": "alpha_1_antitrypsin_deficiency",
+        "name": "Alpha-1 Antitrypsin Deficiency (SERPINA1) Screen",
+        "version": "1.0",
+        "baseline_lifetime_risk_pct": 0.4,
+        "type": "pathogenic_variant_screening",
+        "target_population": "Adults evaluating SERPINA1 Pi*Z and Pi*S deficiency alleles for pulmonary and hepatic risk.",
+        "limitations": "Screens common Pi*Z and Pi*S alleles; rare null SERPINA1 variants require serum AAT quantification and isoelectric focusing phenotyping."
     }
 }

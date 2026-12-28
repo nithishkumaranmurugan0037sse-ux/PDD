@@ -104,6 +104,148 @@ export const ANNOTATED_VARIANTS = [
     ref: 'G', alt: 'A', odds_ratio: 14.0, clinical_significance: 'Pathogenic',
     source_db: 'ClinVar', pubmed_citation: 'PMID:24362816',
     effect_description: 'MLH1 splice donor mutation impairing DNA mismatch repair.'
+  },
+  // +7 Curated Variants for Existing Conditions
+  {
+    variant_id: 'rs9939609', gene: 'FTO', disease_id: 'type_2_diabetes',
+    chrom_grch38: 'chr16', pos_grch38: 53786615, chrom_grch37: 'chr16', pos_grch37: 53820527,
+    ref: 'T', alt: 'A', odds_ratio: 1.22, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:23840863',
+    effect_description: 'FTO intronic variant associated with adiposity, insulin resistance, and T2D susceptibility.'
+  },
+  {
+    variant_id: 'rs7756992', gene: 'CDKAL1', disease_id: 'type_2_diabetes',
+    chrom_grch38: 'chr6', pos_grch38: 20679478, chrom_grch37: 'chr6', pos_grch37: 20679709,
+    ref: 'A', alt: 'G', odds_ratio: 1.16, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:24185407',
+    effect_description: 'CDKAL1 intronic locus impairing pancreatic beta-cell insulin secretion.'
+  },
+  {
+    variant_id: 'rs2943641', gene: 'IRS1', disease_id: 'type_2_diabetes',
+    chrom_grch38: 'chr2', pos_grch38: 226229029, chrom_grch37: 'chr2', pos_grch37: 227093745,
+    ref: 'C', alt: 'T', odds_ratio: 1.19, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:19417954',
+    effect_description: 'IRS1 regulatory variant associated with peripheral insulin resistance.'
+  },
+  {
+    variant_id: 'rs9349379', gene: 'PHACTR1', disease_id: 'coronary_artery_disease',
+    chrom_grch38: 'chr6', pos_grch38: 12903725, chrom_grch37: 'chr6', pos_grch37: 12903957,
+    ref: 'A', alt: 'G', odds_ratio: 1.18, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:31972008',
+    effect_description: '6p24 vascular regulatory variant modulating endothelial tone and CAD susceptibility.'
+  },
+  {
+    variant_id: 'rs599839', gene: 'SORT1 / CELSR2', disease_id: 'coronary_artery_disease',
+    chrom_grch38: 'chr1', pos_grch38: 109279544, chrom_grch37: 'chr1', pos_grch37: 109822166,
+    ref: 'G', alt: 'A', odds_ratio: 1.21, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:18716299',
+    effect_description: '1p13.3 lipid locus regulating hepatic sortilin expression and LDL-C clearance.'
+  },
+  {
+    variant_id: 'rs17879961', gene: 'CHEK2', disease_id: 'hereditary_breast_ovarian_cancer',
+    chrom_grch38: 'chr22', pos_grch38: 28725099, chrom_grch37: 'chr22', pos_grch37: 29121087,
+    ref: 'A', alt: 'G', odds_ratio: 2.40, clinical_significance: 'Likely Pathogenic',
+    source_db: 'ClinVar', pubmed_citation: 'PMID:15492928',
+    effect_description: 'CHEK2 p.Ile157Thr checkpoint kinase variant conferring elevated breast cancer risk.'
+  },
+  {
+    variant_id: 'rs63750217', gene: 'MLH1', disease_id: 'lynch_syndrome_colorectal',
+    chrom_grch38: 'chr3', pos_grch38: 37048955, chrom_grch37: 'chr3', pos_grch37: 37090446,
+    ref: 'G', alt: 'A', odds_ratio: 12.5, clinical_significance: 'Pathogenic',
+    source_db: 'ClinVar', pubmed_citation: 'PMID:25741868',
+    effect_description: 'MLH1 p.Ala681Thr pathogenic mismatch repair variant causing Lynch Syndrome.'
+  },
+  // +13 Variants Across 5 New Conditions
+  {
+    variant_id: 'rs6025', gene: 'F5', disease_id: 'venous_thromboembolism',
+    chrom_grch38: 'chr1', pos_grch38: 169549811, chrom_grch37: 'chr1', pos_grch37: 169519049,
+    ref: 'C', alt: 'T', odds_ratio: 4.90, clinical_significance: 'Pathogenic',
+    source_db: 'ClinVar', pubmed_citation: 'PMID:23900608',
+    effect_description: 'Factor V Leiden (p.Arg534Gln); induces activated protein C resistance and inherited thrombophilia.'
+  },
+  {
+    variant_id: 'rs1799963', gene: 'F2', disease_id: 'venous_thromboembolism',
+    chrom_grch38: 'chr11', pos_grch38: 46739505, chrom_grch37: 'chr11', pos_grch37: 46761055,
+    ref: 'G', alt: 'A', odds_ratio: 3.20, clinical_significance: 'Pathogenic',
+    source_db: 'ClinVar', pubmed_citation: 'PMID:28174134',
+    effect_description: 'Prothrombin G20210A 3-prime UTR variant elevating circulating prothrombin and VTE risk.'
+  },
+  {
+    variant_id: 'rs8176719', gene: 'ABO', disease_id: 'venous_thromboembolism',
+    chrom_grch38: 'chr9', pos_grch38: 133257521, chrom_grch37: 'chr9', pos_grch37: 136132909,
+    ref: 'T', alt: 'TC', odds_ratio: 1.80, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:18434485',
+    effect_description: 'ABO non-O blood group determinant associated with elevated Factor VIII/vWF and thrombosis risk.'
+  },
+  {
+    variant_id: 'rs2200733', gene: '4q25 / PITX2', disease_id: 'atrial_fibrillation',
+    chrom_grch38: 'chr4', pos_grch38: 110789013, chrom_grch37: 'chr4', pos_grch37: 111894868,
+    ref: 'C', alt: 'T', odds_ratio: 1.65, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:22690879',
+    effect_description: 'Strongest common atrial fibrillation GWAS locus upstream of PITX2 on chromosome 4q25.'
+  },
+  {
+    variant_id: 'rs2106261', gene: 'ZFHX3', disease_id: 'atrial_fibrillation',
+    chrom_grch38: 'chr16', pos_grch38: 73017721, chrom_grch37: 'chr16', pos_grch37: 72110317,
+    ref: 'C', alt: 'T', odds_ratio: 1.25, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:22690879',
+    effect_description: 'ZFHX3 16q22.3 intronic variant modulating atrial electrophysiology and AFib susceptibility.'
+  },
+  {
+    variant_id: 'rs13376333', gene: 'KCNN3', disease_id: 'atrial_fibrillation',
+    chrom_grch38: 'chr1', pos_grch38: 154841877, chrom_grch37: 'chr1', pos_grch37: 154814353,
+    ref: 'C', alt: 'T', odds_ratio: 1.35, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:22690879',
+    effect_description: 'KCNN3 calcium-activated potassium channel variant associated with lone atrial fibrillation.'
+  },
+  {
+    variant_id: 'rs1800562', gene: 'HFE', disease_id: 'hereditary_hemochromatosis',
+    chrom_grch38: 'chr6', pos_grch38: 26092913, chrom_grch37: 'chr6', pos_grch37: 26093141,
+    ref: 'G', alt: 'A', odds_ratio: 3.90, clinical_significance: 'Pathogenic',
+    source_db: 'ClinVar', pubmed_citation: 'PMID:11812557',
+    effect_description: 'HFE p.Cys282Tyr (C282Y) pathogenic variant causing impaired hepcidin iron regulation.'
+  },
+  {
+    variant_id: 'rs1799945', gene: 'HFE', disease_id: 'hereditary_hemochromatosis',
+    chrom_grch38: 'chr6', pos_grch38: 26090951, chrom_grch37: 'chr6', pos_grch37: 26091179,
+    ref: 'C', alt: 'G', odds_ratio: 1.80, clinical_significance: 'Likely Pathogenic',
+    source_db: 'ClinVar', pubmed_citation: 'PMID:37176017',
+    effect_description: 'HFE p.His63Asp (H63D) missense variant increasing iron-overload susceptibility.'
+  },
+  {
+    variant_id: 'rs1061170', gene: 'CFH', disease_id: 'age_related_macular_degeneration',
+    chrom_grch38: 'chr1', pos_grch38: 196690107, chrom_grch37: 'chr1', pos_grch37: 196659237,
+    ref: 'C', alt: 'T', odds_ratio: 2.45, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:16360656',
+    effect_description: 'Complement Factor H p.Tyr402His variant driving macular complement activation.'
+  },
+  {
+    variant_id: 'rs10490924', gene: 'ARMS2', disease_id: 'age_related_macular_degeneration',
+    chrom_grch38: 'chr10', pos_grch38: 122454932, chrom_grch37: 'chr10', pos_grch37: 124214448,
+    ref: 'G', alt: 'T', odds_ratio: 2.70, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:16732288',
+    effect_description: 'ARMS2 p.Ala69Ser 10q26 variant strongly linked to drusen and advanced AMD.'
+  },
+  {
+    variant_id: 'rs2230199', gene: 'C3', disease_id: 'age_related_macular_degeneration',
+    chrom_grch38: 'chr19', pos_grch38: 6718376, chrom_grch37: 'chr19', pos_grch37: 6718387,
+    ref: 'G', alt: 'C', odds_ratio: 1.62, clinical_significance: 'Risk Allele',
+    source_db: 'GWAS Catalog', pubmed_citation: 'PMID:17569110',
+    effect_description: 'Complement C3 p.Arg102Gly variant altering C3b amplification in macular tissue.'
+  },
+  {
+    variant_id: 'rs28929474', gene: 'SERPINA1', disease_id: 'alpha_1_antitrypsin_deficiency',
+    chrom_grch38: 'chr14', pos_grch38: 94378610, chrom_grch37: 'chr14', pos_grch37: 94844947,
+    ref: 'C', alt: 'T', odds_ratio: 5.00, clinical_significance: 'Pathogenic',
+    source_db: 'ClinVar', pubmed_citation: 'PMID:23696881',
+    effect_description: 'SERPINA1 Pi*Z (p.Glu366Lys) causing severe alpha-1 antitrypsin deficiency and emphysema.'
+  },
+  {
+    variant_id: 'rs17580', gene: 'SERPINA1', disease_id: 'alpha_1_antitrypsin_deficiency',
+    chrom_grch38: 'chr14', pos_grch38: 94380925, chrom_grch37: 'chr14', pos_grch37: 94847262,
+    ref: 'T', alt: 'A', odds_ratio: 2.20, clinical_significance: 'Likely Pathogenic',
+    source_db: 'ClinVar', pubmed_citation: 'PMID:37651347',
+    effect_description: 'SERPINA1 Pi*S (p.Glu288Val) deficiency allele increasing COPD susceptibility.'
   }
 ];
 
@@ -196,6 +338,95 @@ export const DISEASE_CATALOG = {
       { source: 'InSiGHT MMR Database', pmid: '24362816' }
     ],
     last_reviewed_date: '2026-07-04'
+  },
+  venous_thromboembolism: {
+    id: 'venous_thromboembolism',
+    name: 'Venous Thromboembolism & Thrombophilia (VTE)',
+    category: 'Cardiovascular',
+    overview: 'Deep vein thrombosis (DVT) and pulmonary embolism (PE) influenced by inherited hypercoagulable variants alongside immobility, surgery, or hormone exposure.',
+    biological_basis: 'Factor V Leiden (F5 rs6025) causes activated protein C resistance, while Prothrombin G20210A (F2 rs1799963) raises plasma prothrombin levels.',
+    key_genes: ['F5', 'F2', 'ABO', 'PROC', 'PROS1', 'SERPINC1'],
+    symptoms: ['Unilateral leg swelling or calf pain', 'Sudden shortness of breath', 'Pleuritic chest pain', 'Rapid heart rate'],
+    risk_factors: ['Factor V Leiden or Prothrombin G20210A variant', 'Prolonged immobility or travel', 'Major surgery', 'Estrogen therapy', 'Family history of DVT/PE'],
+    prevention_guidelines: ['Maintain leg mobility during long travel', 'Discuss perioperative thromboprophylaxis with surgeons', 'Review estrogen-therapy risks if carrying F5/F2 variants'],
+    screening_recommendations: ['Targeted thrombophilia evaluation for unprovoked VTE before age 50 or strong family history.'],
+    consultation_advice: 'Consult a hematologist or physician before surgery or starting hormonal therapy. Seek urgent care for acute leg swelling or breathlessness.',
+    evidence_sources: [
+      { source: 'ASH VTE Guidelines', pmid: '23900608' },
+      { source: 'ClinVar Thrombophilia Panel', pmid: '28174134' }
+    ],
+    last_reviewed_date: '2026-09-01'
+  },
+  atrial_fibrillation: {
+    id: 'atrial_fibrillation',
+    name: 'Atrial Fibrillation (AFib)',
+    category: 'Cardiovascular',
+    overview: 'Common sustained cardiac arrhythmia marked by disorganized atrial electrical activity that raises stroke and heart failure risk.',
+    biological_basis: 'GWAS loci near PITX2 (4q25), ZFHX3 (16q22), and KCNN3 (1q21) alter atrial action potential duration and electrical stability.',
+    key_genes: ['PITX2 (4q25)', 'ZFHX3', 'KCNN3', 'TTN', 'SCN5A'],
+    symptoms: ['Irregular or racing palpitations', 'Exertional fatigue', 'Lightheadedness', 'Shortness of breath'],
+    risk_factors: ['4q25 / PITX2 risk alleles', 'Hypertension', 'Sleep apnea', 'Excess alcohol intake', 'Structural heart disease'],
+    prevention_guidelines: ['Keep blood pressure < 120/80 mmHg', 'Screen and treat obstructive sleep apnea', 'Moderate or avoid alcohol', 'Regular moderate aerobic exercise'],
+    screening_recommendations: ['AHA/ACC recommends pulse assessment or ECG rhythm checks during adult clinical visits, especially age >= 65.'],
+    consultation_advice: 'Discuss palpitations or irregular-rhythm alerts with a cardiologist for 12-lead ECG confirmation.',
+    evidence_sources: [
+      { source: 'AFGen Consortium Meta-Analysis', pmid: '22690879' }
+    ],
+    last_reviewed_date: '2026-09-05'
+  },
+  hereditary_hemochromatosis: {
+    id: 'hereditary_hemochromatosis',
+    name: 'Hereditary Hemochromatosis (HFE)',
+    category: 'Cardiometabolic',
+    overview: 'Autosomal recessive iron-overload condition causing excess intestinal iron absorption and progressive organ deposition.',
+    biological_basis: 'Variants in HFE (C282Y and H63D) reduce hepcidin signaling, allowing excess dietary iron accumulation in liver, heart, and pancreas.',
+    key_genes: ['HFE', 'HJV', 'HAMP', 'TFR2', 'SLC40A1'],
+    symptoms: ['Chronic fatigue', 'Joint pain (knuckles)', 'Elevated liver transaminases', 'Bronze skin pigmentation'],
+    risk_factors: ['Homozygous HFE C282Y or compound C282Y/H63D', 'Family history of iron overload', 'Excess alcohol or iron supplements'],
+    prevention_guidelines: ['Avoid unnecessary iron supplements', 'Limit alcohol to protect liver health', 'Therapeutic phlebotomy when clinically indicated'],
+    screening_recommendations: ['AASLD recommends fasting transferrin saturation and serum ferritin testing for HFE risk genotypes.'],
+    consultation_advice: 'Ask your physician for a fasting iron panel (serum ferritin and transferrin saturation).',
+    evidence_sources: [
+      { source: 'AASLD Hemochromatosis Guidance', pmid: '11812557' },
+      { source: 'ClinVar HFE Review', pmid: '37176017' }
+    ],
+    last_reviewed_date: '2026-09-10'
+  },
+  age_related_macular_degeneration: {
+    id: 'age_related_macular_degeneration',
+    name: 'Age-Related Macular Degeneration (AMD)',
+    category: 'Ophthalmology',
+    overview: 'Progressive degeneration of the central retina (macula) affecting central reading and facial recognition vision in older adults.',
+    biological_basis: 'Alternative complement dysregulation (CFH Y402H, C3 R102G) and the 10q26 ARMS2 locus, amplified strongly by tobacco smoke.',
+    key_genes: ['CFH', 'ARMS2', 'C3', 'CFB', 'HTRA1'],
+    symptoms: ['Wavy or distorted straight lines', 'Blurred central reading vision', 'Dark central spot', 'Difficulty in dim light'],
+    risk_factors: ['CFH and ARMS2 risk alleles', 'Tobacco smoking', 'Age > 55', 'Low dietary carotenoid intake'],
+    prevention_guidelines: ['Complete smoking cessation', 'Leafy green diet rich in lutein and zeaxanthin', 'UV-protective sunglasses', 'Ophthalmologist-guided AREDS2 vitamins when appropriate'],
+    screening_recommendations: ['AAO recommends comprehensive dilated eye exams every 1-2 years starting at age 55.'],
+    consultation_advice: 'Schedule a dilated retinal exam with an ophthalmologist, especially if you smoke or notice visual distortion.',
+    evidence_sources: [
+      { source: 'Klein et al. CFH Discovery', pmid: '16360656' },
+      { source: 'Yates et al. ARMS2 & C3 GWAS', pmid: '17569110' }
+    ],
+    last_reviewed_date: '2026-09-12'
+  },
+  alpha_1_antitrypsin_deficiency: {
+    id: 'alpha_1_antitrypsin_deficiency',
+    name: 'Alpha-1 Antitrypsin Deficiency (AATD)',
+    category: 'Pulmonary',
+    overview: 'Inherited serpinopathy caused by SERPINA1 misfolding mutations, increasing risk of early-onset COPD/emphysema and hepatic injury.',
+    biological_basis: 'Pi*Z (rs28929474) and Pi*S (rs17580) alleles trap misfolded AAT in liver cells and leave alveoli vulnerable to neutrophil elastase.',
+    key_genes: ['SERPINA1'],
+    symptoms: ['Early-onset shortness of breath', 'Chronic cough or wheezing', 'Elevated liver enzymes'],
+    risk_factors: ['Pi*ZZ or Pi*SZ SERPINA1 genotypes', 'Tobacco smoke or dust exposure', 'Family history of early COPD'],
+    prevention_guidelines: ['Strictly avoid active and passive tobacco smoke', 'Avoid airborne occupational irritants', 'Stay current on respiratory vaccinations'],
+    screening_recommendations: ['ATS/ERS recommends serum AAT quantification and phenotyping for early-onset COPD or unexplained liver disease.'],
+    consultation_advice: 'Consult a pulmonologist or hepatologist for serum alpha-1 antitrypsin level testing and spirometry.',
+    evidence_sources: [
+      { source: 'ATS/ERS AATD Statement', pmid: '23696881' },
+      { source: 'SERPINA1 Population Cohort', pmid: '37651347' }
+    ],
+    last_reviewed_date: '2026-09-15'
   }
 };
 
@@ -205,6 +436,11 @@ const MODEL_META = {
   hereditary_breast_ovarian_cancer: { model_version_id: 'HBOC_BRCA_v1.0', name: 'HBOC Monogenic Variant Screen', baseline: 12.5, type: 'pathogenic_variant_screening', limitations: 'Screens targeted ClinVar SNVs/indels; does not detect large CNV deletions.' },
   familial_hypercholesterolemia: { model_version_id: 'FH_LDLR_v1.0', name: 'Familial Hypercholesterolemia Screen', baseline: 0.4, type: 'pathogenic_variant_screening', limitations: 'Absence of a detected variant does not rule out polygenic hypercholesterolemia.' },
   lynch_syndrome_colorectal: { model_version_id: 'LYNCH_v1.0', name: 'Lynch Syndrome DNA Mismatch Repair Screen', baseline: 4.2, type: 'pathogenic_variant_screening', limitations: 'Confirmatory diagnosis requires CLIA-certified clinical sequencing.' },
+  venous_thromboembolism: { model_version_id: 'VTE_SCREEN_v1.0', name: 'Venous Thromboembolism & Thrombophilia Screen', baseline: 4.5, type: 'pathogenic_variant_screening', limitations: 'Screens F5, F2, and ABO variants; does not assay Protein C/S or Antithrombin III.' },
+  atrial_fibrillation: { model_version_id: 'AFIB_COMPOSITE_v1.0', name: 'Atrial Fibrillation Polygenic Risk Model', baseline: 8.5, type: 'polygenic_lifestyle_composite', limitations: 'Educational estimate only; does not replace 12-lead ECG or CHA2DS2-VASc assessment.' },
+  hereditary_hemochromatosis: { model_version_id: 'HFE_IRON_v1.0', name: 'Hereditary Hemochromatosis (HFE) Screen', baseline: 0.5, type: 'pathogenic_variant_screening', limitations: 'Diagnosis requires fasting transferrin saturation and serum ferritin testing.' },
+  age_related_macular_degeneration: { model_version_id: 'AMD_COMPOSITE_v1.0', name: 'Age-Related Macular Degeneration (AMD) Model', baseline: 8.0, type: 'polygenic_lifestyle_composite', limitations: 'Does not substitute for dilated retinal examination or OCT imaging.' },
+  alpha_1_antitrypsin_deficiency: { model_version_id: 'AATD_SERPINA1_v1.0', name: 'Alpha-1 Antitrypsin Deficiency (SERPINA1) Screen', baseline: 0.4, type: 'pathogenic_variant_screening', limitations: 'Screens common Pi*Z/Pi*S alleles; rare null variants require serum AAT phenotyping.' },
 };
 
 const TRANSITIONS = new Set(['AG', 'GA', 'CT', 'TC']);
@@ -330,6 +566,9 @@ export function calculateRiskAssessments({ userId, fileId = null, findings = [],
         hereditary_breast_ovarian_cancer: ['breast', 'ovarian', 'brca'],
         familial_hypercholesterolemia: ['cholesterol', 'hypercholesterolemia', 'heart'],
         lynch_syndrome_colorectal: ['colon', 'colorectal', 'bowel', 'lynch'],
+        venous_thromboembolism: ['thrombosis', 'dvt', 'clot', 'embolism', 'thrombophilia'],
+        hereditary_hemochromatosis: ['hemochromatosis', 'iron', 'cirrhosis', 'liver'],
+        alpha_1_antitrypsin_deficiency: ['alpha-1', 'antitrypsin', 'emphysema', 'copd'],
       };
       const famMatches = familyHistory.filter((fh) =>
         (kwMap[diseaseId] || []).some((kw) => (fh.condition_name || '').toLowerCase().includes(kw))
@@ -337,7 +576,15 @@ export function calculateRiskAssessments({ userId, fileId = null, findings = [],
 
       const category = carrier ? 'pathogenic_variant_detected' : (famMatches.length ? 'moderately_elevated' : 'average_population_risk');
       const rr = carrier ? Number((carrier.odds_ratio || 10).toFixed(2)) : (famMatches.length ? 2.1 : 1.0);
-      const absRisk = carrier ? (diseaseId === 'hereditary_breast_ovarian_cancer' ? 58.0 : 50.0) : Math.round(Math.min(80, baseline * rr) * 10) / 10;
+      const penetranceMap = {
+        hereditary_breast_ovarian_cancer: 58.0,
+        familial_hypercholesterolemia: 50.0,
+        lynch_syndrome_colorectal: 52.0,
+        venous_thromboembolism: 32.0,
+        hereditary_hemochromatosis: 28.0,
+        alpha_1_antitrypsin_deficiency: 35.0,
+      };
+      const absRisk = carrier ? (penetranceMap[diseaseId] || 45.0) : Math.round(Math.min(80, baseline * rr) * 10) / 10;
       const confidence = carrier ? 'high' : (diseaseFindings.length || familyHistory.length ? 'moderate' : 'limited_evidence');
 
       return {
@@ -385,7 +632,9 @@ export function calculateRiskAssessments({ userId, fileId = null, findings = [],
     if (lifestyle) {
       if (lifestyle.bmi >= 30) lifeMult *= diseaseId === 'type_2_diabetes' ? 1.8 : 1.3;
       else if (lifestyle.bmi >= 25) lifeMult *= diseaseId === 'type_2_diabetes' ? 1.3 : 1.15;
-      if ((lifestyle.smoking_status || '').includes('current')) lifeMult *= diseaseId === 'coronary_artery_disease' ? 1.6 : 1.3;
+      if ((lifestyle.smoking_status || '').includes('current')) {
+        lifeMult *= diseaseId === 'age_related_macular_degeneration' ? 1.8 : (diseaseId === 'coronary_artery_disease' ? 1.6 : 1.3);
+      }
       if (lifestyle.physical_activity_level === 'sedentary') lifeMult *= 1.25;
       else if (['active', 'high'].includes(lifestyle.physical_activity_level)) lifeMult *= 0.85;
       if (['mediterranean', 'plant_based'].includes(lifestyle.dietary_pattern)) lifeMult *= 0.85;
@@ -393,7 +642,13 @@ export function calculateRiskAssessments({ userId, fileId = null, findings = [],
     lifeMult = Math.max(0.6, Math.min(3.0, lifeMult));
 
     let famMult = 1.0;
-    const kwPoly = diseaseId === 'type_2_diabetes' ? ['diabetes', 't2d'] : ['heart', 'coronary', 'cad', 'angina'];
+    const kwPolyMap = {
+      type_2_diabetes: ['diabetes', 't2d'],
+      coronary_artery_disease: ['heart', 'coronary', 'cad', 'angina'],
+      atrial_fibrillation: ['atrial fibrillation', 'afib', 'arrhythmia', 'stroke'],
+      age_related_macular_degeneration: ['macular', 'amd', 'vision loss', 'retina'],
+    };
+    const kwPoly = kwPolyMap[diseaseId] || [];
     for (const fh of familyHistory) {
       if (kwPoly.some((kw) => (fh.condition_name || '').toLowerCase().includes(kw))) {
         famMult *= ['parent', 'sibling', 'child'].includes(fh.relationship) ? 1.6 : 1.2;

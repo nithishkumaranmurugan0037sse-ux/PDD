@@ -1,0 +1,4 @@
+condition_name,relationship,age_of_onset,is_maternal,notes
+Breast Cancer,parent,42,true,Mother diagnosed with early-onset breast cancer before age 50.
+Ovarian Cancer,aunt_uncle,49,true,Maternal aunt diagnosed with ovarian cancer.
+Colorectal Cancer,sibling,39,false,Sibling diagnosed with early-onset colon carcinoma (Lynch pattern).

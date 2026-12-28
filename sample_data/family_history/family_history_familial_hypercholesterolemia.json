@@ -1,0 +1,16 @@
+[
+  {
+    "condition_name": "Familial Hypercholesterolemia",
+    "relationship": "parent",
+    "age_of_onset": 34,
+    "is_maternal": false,
+    "notes": "Father had untreated LDL > 210 mg/dL and premature angina."
+  },
+  {
+    "condition_name": "Heart Attack",
+    "relationship": "paternal_grandparent",
+    "age_of_onset": 49,
+    "is_maternal": false,
+    "notes": "Paternal grandfather had premature myocardial infarction at age 49."
+  }
+]
